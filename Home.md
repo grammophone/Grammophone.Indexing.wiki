@@ -22,4 +22,4 @@ The trees inherit from `RadixTree` various methods for exact and approximate sea
 
 A simple example project is also [available](https://github.com/grammophone/Gramma.Indexing.Test) to demonstrate the usage of the various tree types using the `char` as character type `C`.
 
-This library has no dependencies
+This library has no dependencies.
