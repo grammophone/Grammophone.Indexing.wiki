@@ -1,9 +1,11 @@
 This .NET library offers:
-* Generalized edit distance functionality, for any primitive or object in place of characters, using generalized distance funtions.
-* Various forms of a generalized radix tree. The trees are generalized in the sense that they uses any type as a character, and they can contain more than one items along with optional user-defined extra data per item stored. Items will be mentioned as 'words' hereon.
+* Generalized edit distance functionality, for any type of object in place of characters, using arbitrary distance metrics.
+* Various forms of a generalized radix tree. The trees are generalized in the sense that they use any object type as a character, and they can contain more than one items along with optional user-defined extra data per item stored. Items will be mentioned as 'words' hereon.
 * Combination of the above to offer approximate search.
 * Implementation of the "all-substrings" kernel, see below.
 
 The concrete implementations of the trees spawn from a common abstract ancestor, the `RadixTree`. The following UML diagram summarizes the class hierarchy of the trees.
 
 ![Trees class diagram](http://s11.postimg.org/xgfhyajab/Indexing_Class_Diagram.png)
+
+The generic argument `C` is the type of the character, `D` is the type of the user data stored per indexed word, and `N` is the type of data stored per node of the tree. These types can be full-blown objects on the heap or just value types, like primitives such as char.
