@@ -4,6 +4,8 @@ This .NET library offers:
 * Combination of the above to offer approximate search.
 * Implementation of the "all-substrings" kernel, see below.
 
+Edit distance computations between sequences of generic elements of type `C` are offered via the `DynamicMatrix` class, especially through its static methods. These can be used directly, but they are also used by the tree implementations to provide approximate search.
+
 The concrete implementations of the trees spawn from a common abstract ancestor, the `RadixTree`. The following UML diagram summarizes the class hierarchy of the trees.
 
 ![Trees class diagram](http://s11.postimg.org/xgfhyajab/Indexing_Class_Diagram.png)
@@ -16,4 +18,8 @@ A subclass of the `SuffixTree`, the `KernelSuffixTree` can compute the sum of th
 
 ![Representer theorem](http://s14.postimg.org/z3v4bhvip/representer.png)
 
+The trees inherit from `RadixTree` various methods for exact and approximate search of their items or their prefixes. Thus, for `WordTree`, this translates to whole words and prefixes, and for `SuffixTree`, it translates to suffixes and substrings. Approximate searches are accomplished via generalized edit distance, using a user-supplied character replacement cost function.
 
+A simple example project is also [available](https://github.com/grammophone/Gramma.Indexing.Test) to demonstrate the usage of the various tree types using the `char` as character type `C`.
+
+This library has no dependencies
