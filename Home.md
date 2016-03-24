@@ -11,3 +11,9 @@ The concrete implementations of the trees spawn from a common abstract ancestor,
 The generic argument `C` is the type of the character, `D` is the type of the user data stored per indexed word, and `N` is the type of data stored per node of the tree. These types can be full-blown objects on the heap or just value types, like primitives such as char.
 
 The `WordTree` subclass indexes whole words as they are added to it. In contrast, the `SuffixTree` contains all the suffixes of the words added to it. The suffix tree is built in O(n) time where n is the sum of the lengths of all words added to it using [Ukkonen's method (1995)](http://www.cs.helsinki.fi/u/ukkonen/SuffixT1.pdf). Any type `C` offering `HashCode` and `Equals` methods of O(1) complexity preserves the tree's O(n) build time.
+
+A subclass of the `SuffixTree`, the `KernelSuffixTree` can compute the sum of the weighted kernels of a given word against all words indexed in the tree in O(k) time, where k is just the size of the given word, irrelevantly from the number and size of words stored in the tree. It uses the method described by [Vishwanathan and Smola (2004)](http://www.stat.purdue.edu/~vishy/papers/VisSmo04.pdf). This weighted sum of kernels has the form specified by the representer theorem, thus it is applicable to kernel methods directly:
+
+![Representer theorem](http://s14.postimg.org/z3v4bhvip/representer.png)
+
+
